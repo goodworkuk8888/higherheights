@@ -1488,6 +1488,14 @@ section[id], [id^=work], [id^=studio], [id^=contact], [id^=aerial], [id^=product
 @media(prefers-reduced-motion:reduce){
   .hhload__logo{ opacity:1; transform:none; animation:none; }
 }
+
+/* mobile polish */
+.brand{ position:relative; }
+.brand::after{ content:""; position:absolute; inset:-16px -12px; }
+@media (max-width:700px){
+  .foot__stamp__by{ font-size:.62rem !important; }
+  .foot__stamp__sub{ font-size:.54rem !important; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://higherheights.uk/#org", "name": "Higher Heights Films", "alternateName": "Higher Heights", "url": "https://higherheights.uk/", "logo": "https://higherheights.uk/assets/img/icon-512.png", "email": "info@higherheights.uk", "description": "Higher Heights Films is a UK film, aerial and photography studio for businesses, brands and people. Adverts, brand films, product, events and aerial — story-led, filmed worldwide.", "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"}}, {"@type": "WebSite", "@id": "https://higherheights.uk/#site", "name": "Higher Heights Films", "url": "https://higherheights.uk/", "publisher": {"@id": "https://higherheights.uk/#org"}}]}</script>
 <script type="application/ld+json">
