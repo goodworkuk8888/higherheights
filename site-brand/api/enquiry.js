@@ -117,11 +117,6 @@ export default async function handler(req, res) {
     if (!r.success) return fail(400, "The spam check failed. Please try again.");
   }
 
-  if (!process.env.RESEND_API_KEY) {
-    console.error("enquiry: RESEND_API_KEY is not set");
-    return fail(503, "The form isn't connected yet. Please email info@higherheights.uk and I'll reply directly.");
-  }
-
   // First choice: straight into the office (contact, deal and note, with the studio emailed from there). If that fails
   // for any reason the email below still goes out, so an enquiry is never lost.
   if (process.env.ENQUIRY_WEBHOOK_TOKEN) {
@@ -134,7 +129,16 @@ export default async function handler(req, res) {
     }).then((x) => { officeStatus = x.status; return x.json().catch(() => ({})); }).catch((err) => ({ fetchError: String(err?.message || err).slice(0, 120) }));
     if (!office.ok) console.error("enquiry: the office did not take it", officeStatus, office.error || office.fetchError || "");
     if (office.ok && office.email) return ok();
-    if (office.ok) console.warn("enquiry: saved in the office but its email was not sent; sending the backup email");
+    if (office.ok) {
+      // It is in the office, so it is not lost. Send the backup email too if this site has a way to.
+      if (!process.env.RESEND_API_KEY) return ok();
+      console.warn("enquiry: saved in the office but its email was not sent; sending the backup email");
+    }
+  }
+
+  if (!process.env.RESEND_API_KEY) {
+    console.error("enquiry: RESEND_API_KEY is not set");
+    return fail(503, "The form isn't connected yet. Please email info@higherheights.uk and I'll reply directly.");
   }
 
   const lines = [
