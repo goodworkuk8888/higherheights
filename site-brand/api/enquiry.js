@@ -125,12 +125,14 @@ export default async function handler(req, res) {
   // First choice: straight into the office (contact, deal and note, with the studio emailed from there). If that fails
   // for any reason the email below still goes out, so an enquiry is never lost.
   if (process.env.ENQUIRY_WEBHOOK_TOKEN) {
+    let officeStatus = 0;
     const office = await fetch(process.env.ENQUIRY_OFFICE_URL || "https://office.higherheights.uk/api/enquiry-in", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.ENQUIRY_WEBHOOK_TOKEN}`, "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, company, services, timing, budget, message, page: "website" }),
       signal: AbortSignal.timeout(8000),
-    }).then((x) => x.json().catch(() => ({}))).catch(() => ({}));
+    }).then((x) => { officeStatus = x.status; return x.json().catch(() => ({})); }).catch((err) => ({ fetchError: String(err?.message || err).slice(0, 120) }));
+    if (!office.ok) console.error("enquiry: the office did not take it", officeStatus, office.error || office.fetchError || "");
     if (office.ok && office.email) return ok();
     if (office.ok) console.warn("enquiry: saved in the office but its email was not sent; sending the backup email");
   }
