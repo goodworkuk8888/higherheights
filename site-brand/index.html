@@ -1528,6 +1528,9 @@ section[id], [id^=work], [id^=studio], [id^=contact], [id^=aerial], [id^=product
   .film--w .film__frame, .film--v .film__frame{ aspect-ratio:4/5; }
   .films__tail{ flex:0 0 82%; scroll-snap-align:start; grid-column:auto; border-left:1px solid var(--line); padding:1.4rem 0 1.4rem 1.2rem; align-self:stretch; justify-content:center; }
 }
+/* keeps the Pinpoint review button clear of the hero's bottom strip: an invisible spacer the button sits above */
+#pp-clear{ position:fixed; left:0; bottom:0; width:1px; height:64px; pointer-events:none; visibility:hidden; }
+@media(max-width:560px){ #pp-clear{ height:46px; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://higherheights.uk/#org", "name": "Higher Heights Films", "alternateName": "Higher Heights", "url": "https://higherheights.uk/", "logo": "https://higherheights.uk/assets/img/icon-512.png", "email": "info@higherheights.uk", "description": "Higher Heights Films is a UK film, aerial and photography studio for businesses, brands and people. Adverts, brand films, product, events and aerial — story-led, filmed worldwide.", "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"}}, {"@type": "WebSite", "@id": "https://higherheights.uk/#site", "name": "Higher Heights Films", "url": "https://higherheights.uk/", "publisher": {"@id": "https://higherheights.uk/#org"}}]}</script>
 <script type="application/ld+json">
@@ -1591,7 +1594,7 @@ section[id], [id^=work], [id^=studio], [id^=contact], [id^=aerial], [id^=product
  }
 }
 </script>
-<script src="https://goodworkagency.uk/pinpoint.js" data-project="higher-heights" defer></script>
+<script src="https://goodworkagency.uk/pinpoint.js" data-project="higher-heights" data-avoid="#pp-clear" defer></script>
 </head>
 <body>
 <div id="hhload" aria-hidden="true" role="presentation">
@@ -3212,5 +3215,6 @@ if(h){new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting&&e[0].b
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target._v=e.isIntersecting});inEnd=0;end.forEach(function(n){if(n._v)inEnd++});upd()},{rootMargin:"0px 0px -10% 0px"});
 end.forEach(function(n){io.observe(n)});})();
 </script>
+<div id="pp-clear" aria-hidden="true"></div>
 </body>
 </html>
