@@ -1,5 +1,7 @@
 // POST /api/enquiry — validates an enquiry and emails it to the studio via Resend.
 //
+//   ENQUIRY_WEBHOOK_TOKEN optional. When set, the enquiry is delivered into the office first (see the office repo, api/enquiry-in.js).
+//   ENQUIRY_OFFICE_URL    optional, defaults to https://office.higherheights.uk/api/enquiry-in
 // Environment variables (Vercel → Settings → Environment Variables):
 //   RESEND_API_KEY       required. https://resend.com
 //   ENQUIRY_FROM         required for production, e.g. "Higher Heights <enquiries@higherheights.uk>"
@@ -118,6 +120,19 @@ export default async function handler(req, res) {
   if (!process.env.RESEND_API_KEY) {
     console.error("enquiry: RESEND_API_KEY is not set");
     return fail(503, "The form isn't connected yet. Please email info@higherheights.uk and I'll reply directly.");
+  }
+
+  // First choice: straight into the office (contact, deal and note, with the studio emailed from there). If that fails
+  // for any reason the email below still goes out, so an enquiry is never lost.
+  if (process.env.ENQUIRY_WEBHOOK_TOKEN) {
+    const office = await fetch(process.env.ENQUIRY_OFFICE_URL || "https://office.higherheights.uk/api/enquiry-in", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.ENQUIRY_WEBHOOK_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, company, services, timing, budget, message, page: "website" }),
+      signal: AbortSignal.timeout(8000),
+    }).then((x) => x.json().catch(() => ({}))).catch(() => ({}));
+    if (office.ok && office.email) return ok();
+    if (office.ok) console.warn("enquiry: saved in the office but its email was not sent; sending the backup email");
   }
 
   const lines = [
