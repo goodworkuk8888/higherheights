@@ -870,7 +870,7 @@ h1.hero__title .rise{ padding-bottom:.17em; margin-bottom:-.17em; }
    Shape from 'footercta': a base carrying brand, nav and legal. ══ */
 .foot{ margin-top:clamp(4rem,8vw,7rem); border-top:1px solid var(--line);
   padding:clamp(2.4rem,5vw,3.6rem) 0 clamp(2rem,4vw,3rem); }
-.foot__top{ display:grid; grid-template-columns:1.3fr 1fr 1fr;
+.foot__top{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr;
   gap:clamp(2rem,4vw,4rem); align-items:start; }
 .foot__brand img{ width:clamp(200px,20vw,280px); height:auto; }
 .foot__tag{ max-width:var(--measure-tight); margin:clamp(1rem,2vw,1.5rem) 0 0;
@@ -933,6 +933,7 @@ h1.hero__title .rise{ padding-bottom:.17em; margin-bottom:-.17em; }
   .foot__stamp a:hover .foot__stamp__sub,.foot__stamp a:focus-visible .foot__stamp__sub{ border-color:rgba(233,229,219,.35); }
 }
 @media (prefers-reduced-motion:reduce){ .foot__stamp a, .foot__stamp a *{ transition:none !important; } }
+@media(max-width:1100px){ .foot__top{ grid-template-columns:1fr 1fr; gap:2.6rem 2rem } .foot__brand{ grid-column:1 / -1 } }
 @media(max-width:860px){ .foot__top{ grid-template-columns:1fr; gap:2.4rem } }
 
 /* ══ Sticky horizontal scroll ═════════════════════════════════════
@@ -1426,7 +1427,8 @@ section[id], [id^=work], [id^=studio], [id^=contact], [id^=aerial], [id^=product
 
 .foot__legal{ display:block; margin-top:.75rem; max-width:var(--measure-wide);
   font-size:var(--fs-micro); line-height:1.7; color:var(--muted);
-  letter-spacing:.12em; text-transform:none; }
+  letter-spacing:.12em; text-transform:none;
+  flex:1 1 100%; margin-top:0; max-width:none; }
 
 /* ══ Loading screen ═══════════════════════════════════════════════
    Shows on every load. Three independent dismissals so a JS failure
