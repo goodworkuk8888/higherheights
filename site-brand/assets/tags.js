@@ -65,7 +65,8 @@
     b.type = 'button'; b.className = 'hh-ck__l hh-ck__fl'; b.textContent = 'Cookie settings';
     b.style.cssText = 'display:block;margin:12px auto 18px;font-size:13px';
     b.addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to forget */ } open(); });
-    f.appendChild(b);
+    var end = f.querySelector('.foot__end'), stamp = end && end.querySelector('.foot__stamp');
+    if (end) end.insertBefore(b, stamp || null); else f.appendChild(b);
   }
 
   function start() {

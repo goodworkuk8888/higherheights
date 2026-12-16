@@ -62,7 +62,7 @@
 
   --gutter: clamp(1.1rem, 3vw, 2.4rem);
   --pad:    clamp(1.25rem, 4.4vw, 5.5rem);
-  --sect:   clamp(5rem, 10vw, 10rem);
+  --sect:   clamp(3.25rem, 6.5vw, 6.5rem);
   --max:    1680px;
 
   --fs-hero:  clamp(3rem, 8.6vw, 9.2rem);
@@ -444,7 +444,7 @@ h1.hero__title .rise{ padding-bottom:.17em; margin-bottom:-.17em; }
 .band-cream 
 .band-cream .eyebrow__line{ background:var(--gold-deep); opacity:.55; }
 
-.statement{ padding-block:var(--sect) clamp(2.5rem,5vw,4.5rem); }
+.statement{ padding-block:clamp(2.75rem,5vw,4.5rem) clamp(2rem,3.6vw,3.2rem); }
 .statement__grid{
   display:grid; grid-template-columns:1.15fr .85fr;
   gap:clamp(2rem,6vw,7rem); align-items:start;
@@ -775,15 +775,15 @@ h1.hero__title .rise{ padding-bottom:.17em; margin-bottom:-.17em; }
   padding-left:clamp(1rem,1.8vw,1.6rem); margin:1.9rem 0;
   max-width:var(--measure-tight);
 }
-.studio__services{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.6rem; }
+.studio__services{ display:flex; flex-wrap:wrap; gap:.4rem .5rem; margin-top:1.6rem; }
 .chip{
   font-family:var(--mono); font-size:var(--fs-micro);
   letter-spacing:.14em; text-transform:uppercase;
-  border:1px solid rgba(5,16,13,.18); border-radius:0;
-  padding:.62em 1.15em; color:rgba(5,16,13,.72);
-  transition:background .3s var(--ease), color .3s var(--ease), border-color .3s;
+  border:0; padding:0; color:rgba(5,16,13,.72);
+  transition:color .3s var(--ease);
 }
-.chip:hover{ background:var(--ink); color:var(--cream); border-color:var(--ink); }
+.chip + .chip::before{ content:"·"; margin-right:.5rem; color:rgba(5,16,13,.35); }
+.chip:hover{ color:var(--ink); }
 
 .process{ margin-top:clamp(3.4rem,7vw,6rem); border-top:1px solid var(--ink-line); }
 .process__row{
@@ -1533,6 +1533,11 @@ section[id], [id^=work], [id^=studio], [id^=contact], [id^=aerial], [id^=product
 /* keeps the Pinpoint review button clear of the hero's bottom strip: an invisible spacer the button sits above */
 #pp-clear{ position:fixed; left:0; bottom:0; width:1px; height:64px; pointer-events:none; visibility:hidden; }
 @media(max-width:560px){ #pp-clear{ height:46px; } }
+.foot__end{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem 1.6rem; }
+.foot__end .foot__legal{ flex:1 1 20rem; margin:0; max-width:none; }
+.foot__end .foot__stamp{ margin:0; flex:0 0 auto; }
+.foot__end .hh-ck__fl{ margin:0 !important; padding:0 !important; font-family:var(--mono); font-size:var(--fs-micro) !important; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2); }
+@media(max-width:700px){ .foot__end{ flex-direction:column; align-items:center; text-align:center; } .foot__end .foot__legal{ flex:0 0 auto; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://higherheights.uk/#org", "name": "Higher Heights Films", "alternateName": "Higher Heights", "url": "https://higherheights.uk/", "logo": "https://higherheights.uk/assets/img/icon-512.png", "email": "info@higherheights.uk", "description": "Higher Heights Films is a UK film, aerial and photography studio for businesses, brands and people. Adverts, brand films, product, events and aerial — story-led, filmed worldwide.", "areaServed": "Worldwide", "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"}}, {"@type": "WebSite", "@id": "https://higherheights.uk/#site", "name": "Higher Heights Films", "url": "https://higherheights.uk/", "publisher": {"@id": "https://higherheights.uk/#org"}}]}</script>
 <script type="application/ld+json">
@@ -2307,15 +2312,18 @@ section[id], [id^=work], [id^=studio], [id^=contact], [id^=aerial], [id^=product
           <span>© <span id="year">2026</span> Higher Heights Films</span>
           <span>Film · Aerial · Photography</span>
           <span>Est. 2024</span>
-          <span class="foot__legal">Higher Heights (London) Limited · Registered in England &amp; Wales no.&nbsp;17461146</span>
-        </div>
-              <div class="foot__stamp"><a href="https://goodworkagency.uk" rel="noopener" aria-label="Website by Goodwork, creative agency and product studio">
+          <div class="foot__end">
+            <span class="foot__legal">Higher Heights (London) Limited · Registered in England &amp; Wales no.&nbsp;17461146</span>
+            <div class="foot__stamp"><a href="https://goodworkagency.uk" rel="noopener" aria-label="Website by Goodwork, creative agency and product studio">
           <i class="foot__stamp__fill" aria-hidden="true"></i><i class="foot__stamp__edge" aria-hidden="true"></i>
           <span class="foot__stamp__by">Website by</span>
           <img class="foot__stamp__logo" src="/assets/img/goodwork-logo.svg" alt="Goodwork" width="142" height="28" decoding="async">
           <span class="foot__stamp__sub">Creative agency &amp; product studio</span>
           <span class="foot__stamp__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></div>
+          </div>
+        </div>
+
       </footer>
     </div>
   </section>
