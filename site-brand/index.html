@@ -3152,7 +3152,7 @@ section[id], [id^=work], [id^=studio], [id^=contact], [id^=aerial], [id^=product
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && nav.classList.contains("is-mega")) { setOpen(false, true); return; }
     if ((e.key === "m" || e.key === "M") && !e.metaKey && !e.ctrlKey && !e.altKey) {
-      const t = e.target, tag = t && t.tagName;
+      const t = (e.composedPath && e.composedPath()[0]) || e.target, tag = t && t.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
       if (!btn.offsetParent) return;
       e.preventDefault(); setOpen(!nav.classList.contains("is-mega"), true);
